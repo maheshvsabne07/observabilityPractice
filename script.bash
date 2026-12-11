@@ -12,3 +12,5 @@ helm install fluent-bit fluent/fluent-bit -f fluentBit-values.yaml -n monitoring
 helm repo add grafana-community https://grafana-community.github.io/helm-charts
 helm repo update
 helm install loki grafana-community/loki -f loki-values.yaml -n monitoring
+
+kubectl get secret prometheus-grafana -n prometheus-stack -o json | grep "admin-password" | cut -d '"' -f4 | base64 -d 
